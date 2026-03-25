@@ -2,13 +2,110 @@
   "examId": "mock_exam_001",
   "title": "前端开发基础摸底测验",
   "duration": 3600,
+  "totalQuestions": 10,
+  "instructions": "本考试共10道题，包含单选题、多选题、判断题、填空题和简答题。请认真作答，考试时间为60分钟。",
   "questions": [
     {
       "id": "q1",
       "type": "single_choice",
       "content": "在 React 中，如何阻止组件渲染？",
-      "options": ["返回 null", "抛出异常", "调用 e.preventDefault()", "使用 display: none"],
-      "answer": "返回 null"
+      "options": [
+        { "id": "A", "text": "返回 null" },
+        { "id": "B", "text": "抛出异常" },
+        { "id": "C", "text": "调用 e.preventDefault()" },
+        { "id": "D", "text": "使用 display: none" }
+      ],
+      "answer": "A",
+      "explanation": "在 React 中，如果组件的 render 方法返回 null，则不会渲染任何内容，但组件的生命周期方法仍然会被调用。"
+    },
+    {
+      "id": "q2",
+      "type": "single_choice",
+      "content": "以下哪个不是 JavaScript 的基本数据类型？",
+      "options": [
+        { "id": "A", "text": "String" },
+        { "id": "B", "text": "Number" },
+        { "id": "C", "text": "Array" },
+        { "id": "D", "text": "Boolean" }
+      ],
+      "answer": "C",
+      "explanation": "Array 是对象类型，不是基本数据类型。JavaScript 的基本数据类型包括 String、Number、Boolean、undefined、null、Symbol 和 BigInt。"
+    },
+    {
+      "id": "q3",
+      "type": "multiple_choice",
+      "content": "以下哪些是 CSS 的定位方式？（多选）",
+      "options": [
+        { "id": "A", "text": "static" },
+        { "id": "B", "text": "relative" },
+        { "id": "C", "text": "absolute" },
+        { "id": "D", "text": "float" }
+      ],
+      "answer": ["A", "B", "C"],
+      "explanation": "CSS 的定位方式包括 static、relative、absolute、fixed 和 sticky。float 是浮动属性，不是定位方式。"
+    },
+    {
+      "id": "q4",
+      "type": "multiple_choice",
+      "content": "关于 HTTP 协议，以下说法正确的有哪些？（多选）",
+      "options": [
+        { "id": "A", "text": "HTTP 是无状态协议" },
+        { "id": "B", "text": "HTTPS 默认端口是 443" },
+        { "id": "C", "text": "GET 请求可以携带请求体" },
+        { "id": "D", "text": "POST 请求参数会显示在 URL 中" }
+      ],
+      "answer": ["A", "B"],
+      "explanation": "HTTP 是无状态协议；HTTPS 默认使用 443 端口。GET 请求规范上不应该有请求体，POST 请求的参数放在请求体中而非 URL。"
+    },
+    {
+      "id": "q5",
+      "type": "true_false",
+      "content": "JavaScript 中，typeof null 的结果是 'null'。",
+      "answer": false,
+      "explanation": "这是一个 JavaScript 的历史遗留 bug。typeof null 的结果是 'object'，而不是 'null'。"
+    },
+    {
+      "id": "q6",
+      "type": "true_false",
+      "content": "在 ES6 中，const 声明的变量不能被重新赋值，但如果是对象，其属性可以被修改。",
+      "answer": true,
+      "explanation": "const 声明的是常量，变量指向的内存地址不能改变。但对于对象类型，变量保存的是引用地址，对象内部的属性是可以修改的。"
+    },
+    {
+      "id": "q7",
+      "type": "fill_blank",
+      "content": "在 CSS Flexbox 布局中，用于设置主轴对齐方式的属性是 ____，用于设置交叉轴对齐方式的属性是 ____。",
+      "blanks": [
+        { "id": 1, "answer": "justify-content", "acceptableAnswers": ["justify-content", "justifyContent"] },
+        { "id": 2, "answer": "align-items", "acceptableAnswers": ["align-items", "alignItems"] }
+      ],
+      "explanation": "justify-content 用于设置主轴方向的对齐，align-items 用于设置交叉轴方向的对齐。"
+    },
+    {
+      "id": "q8",
+      "type": "fill_blank",
+      "content": "React 中，用于处理副作用的 Hook 是 ____，用于在组件间共享逻辑的自定义 Hook 命名必须以 ____ 开头。",
+      "blanks": [
+        { "id": 1, "answer": "useEffect", "acceptableAnswers": ["useEffect"] },
+        { "id": 2, "answer": "use", "acceptableAnswers": ["use"] }
+      ],
+      "explanation": "useEffect 用于处理副作用操作，自定义 Hook 必须以 use 开头，这是 React 的约定。"
+    },
+    {
+      "id": "q9",
+      "type": "short_answer",
+      "content": "请简述什么是 Vue 的响应式原理？（请用 3-5 句话描述）",
+      "referenceAnswer": "Vue 2.x 使用 Object.defineProperty 劫持对象属性的 getter 和 setter，在属性被访问时收集依赖，在属性被修改时通知更新。Vue 3.x 改用 Proxy 实现响应式，可以监听对象和数组的变化，性能更好，支持 Map、Set 等数据结构。",
+      "keywords": ["Object.defineProperty", "Proxy", "getter", "setter", "依赖收集", "通知更新"],
+      "explanation": "Vue 的响应式系统是其核心特性，理解其原理有助于更好地使用框架和处理性能问题。"
+    },
+    {
+      "id": "q10",
+      "type": "short_answer",
+      "content": "请解释什么是跨域问题，以及常见的解决方案有哪些？",
+      "referenceAnswer": "跨域问题是指浏览器出于安全考虑，限制网页向不同源（协议、域名、端口任一不同）发起 AJAX 请求。常见解决方案包括：1. CORS（跨域资源共享），服务端设置 Access-Control-Allow-Origin 等响应头；2. JSONP，利用 script 标签不受同源策略限制的特点；3. 代理服务器，通过同源的后端代理转发请求；4. WebSocket 不受同源策略限制；5. postMessage 用于跨窗口通信。",
+      "keywords": ["CORS", "JSONP", "代理", "Access-Control-Allow-Origin", "同源策略", "WebSocket"],
+      "explanation": "跨域是前端开发中的常见问题，理解其原理和解决方案对实际开发非常重要。"
     }
   ]
 }
