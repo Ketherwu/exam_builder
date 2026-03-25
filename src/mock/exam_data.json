@@ -1,0 +1,14 @@
+{
+  "examId": "mock_exam_001",
+  "title": "前端开发基础摸底测验",
+  "duration": 3600,
+  "questions": [
+    {
+      "id": "q1",
+      "type": "single_choice",
+      "content": "在 React 中，如何阻止组件渲染？",
+      "options": ["返回 null", "抛出异常", "调用 e.preventDefault()", "使用 display: none"],
+      "answer": "返回 null"
+    }
+  ]
+}
